@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-dark text-white border-bottom border-success">
+        <h3><i class="bi bi-boxes"></i> Registrar en Inventario</h3>
+    </div>
+    <div class="card-body">
+        <form action="" method="POST">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label class="fw-bold">ID Inventario (Código de Barras/Manual):</label>
+                <input type="text" name="id_inventario" class="form-control" placeholder="Ej: INV-HALO-001" required>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Almacén:</label>
+                    <select name="id_almacen" class="form-select" required>
+                        <option value="" disabled selected>Seleccione Almacén...</option>
+                        {% for a in almacenes %}
+                            <option value="{{ a.id_almacen }}">{{ a.nombre }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Videojuego:</label>
+                    <select name="id_videojuego" class="form-select" required>
+                        <option value="" disabled selected>Seleccione Videojuego...</option>
+                        {% for v in videojuegos %}
+                            <option value="{{ v.id_videojuego }}">{{ v.titulo }} ({{ v.plataforma }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label>Stock (Cantidad):</label>
+                    <input type="number" name="cantidad_stock" class="form-control" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label>Precio Compra ($):</label>
+                    <input type="number" name="precio_compra_unitario" class="form-control" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label>Precio Venta ($):</label>
+                    <input type="number" name="precio_venta_unitario" class="form-control" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">Guardar en Inventario</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

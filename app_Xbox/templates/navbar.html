@@ -1,0 +1,94 @@
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+        <i class="bi bi-controller"></i> Sistema de Administración Xbox
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'inicio' %}"><i class="bi bi-house-door"></i> Inicio</a>
+        </li>
+        
+        <!-- Menú Proveedores (Equivalente a Categoría) -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-truck"></i> Proveedores
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'agregar_proveedor' %}">Agregar Proveedor</a></li>
+            <li><a class="dropdown-item" href="{% url 'ver_proveedores' %}">Ver Proveedores</a></li>
+          </ul>
+        </li>
+
+        <!-- Menú Ventas -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-currency-dollar"></i> Ventas
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'agregar_venta' %}">Registrar Venta</a></li>
+              <li><a class="dropdown-item" href="{% url 'ver_ventas' %}">Historial de Ventas</a></li>
+            </ul>
+        </li>
+
+
+        <!-- Menú Almacenes -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-building"></i> Almacenes
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'agregar_almacen' %}">Agregar Almacén</a></li>
+              <li><a class="dropdown-item" href="{% url 'ver_almacenes' %}">Ver Almacenes</a></li>
+            </ul>
+        </li>
+
+
+        
+        <!-- Menú Inventario -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-box-seam"></i> Inventario
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'agregar_inventario' %}">Agregar a Inventario</a></li>
+              <li><a class="dropdown-item" href="{% url 'ver_inventario' %}">Ver Inventario</a></li>
+            </ul>
+        </li>
+
+
+        <!-- Menú Clientes -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-people"></i> Clientes
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'agregar_cliente' %}">Agregar Cliente</a></li>
+              <li><a class="dropdown-item" href="{% url 'ver_clientes' %}">Ver Clientes</a></li>
+            </ul>
+        </li>
+
+ <!-- Menú Videojuegos -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-disc"></i> Videojuegos
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'agregar_videojuego' %}">Agregar Videojuego</a></li>
+              <li><a class="dropdown-item" href="{% url 'ver_videojuegos' %}">Ver Videojuegos</a></li>
+            </ul>
+        </li>
+            </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+<!-- Iconos de Bootstrap -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">

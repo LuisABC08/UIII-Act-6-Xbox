@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-success text-white">
+        <h3><i class="bi bi-cart-plus"></i> Registrar Nueva Venta</h3>
+    </div>
+    <div class="card-body">
+        <form action="" method="POST">
+            {% csrf_token %}
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Videojuego:</label>
+                    <select name="id_videojuego" class="form-select" required>
+                        <option value="" selected disabled>Seleccione un juego...</option>
+                        {% for v in videojuegos %}
+                            <option value="{{ v.id_videojuego }}">{{ v.titulo }} - ${{ v.precio }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Cliente:</label>
+                    <select name="id_cliente" class="form-select" required>
+                        <option value="" selected disabled>Seleccione un cliente...</option>
+                        {% for c in clientes %}
+                            <option value="{{ c.id_cliente }}">{{ c.nombre }} {{ c.apellido }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label>Método de Pago:</label>
+                    <select name="metodo_pago" class="form-select">
+                        <option value="Efectivo">Efectivo</option>
+                        <option value="Tarjeta">Tarjeta de Crédito/Débito</option>
+                        <option value="Transferencia">Transferencia</option>
+                        <option value="Puntos Xbox">Puntos Xbox</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label>Descuento ($):</label>
+                    <input type="number" step="0.01" name="descuento" class="form-control" value="0">
+                    <small class="text-muted">El total se calculará automáticamente.</small>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label>Observaciones:</label>
+                <textarea name="observaciones" class="form-control" rows="2"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-lg">Registrar Venta</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-dark text-white">
+        <h3><i class="bi bi-building-add"></i> Registrar Nuevo Almacén</h3>
+    </div>
+    <div class="card-body">
+        <form action="" method="POST">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label class="fw-bold">ID Almacén (Código Manual):</label>
+                <input type="text" name="id_almacen" class="form-control" placeholder="Ej: ALM-01" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Nombre del Almacén:</label>
+                <input type="text" name="nombre" class="form-control" placeholder="Ej: Sucursal Centro" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Dirección:</label>
+                <input type="text" name="direccion" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label>Teléfono:</label>
+                <input type="text" name="telefono" class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-success">Guardar Almacén</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

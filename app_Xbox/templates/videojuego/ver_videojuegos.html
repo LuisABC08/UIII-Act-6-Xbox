@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Catálogo de Videojuegos</h2>
+<div class="table-responsive">
+    <table class="table table-hover border">
+        <thead class="table-success"> <!-- Verde suave para Xbox -->
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Plataforma</th>
+                <th>Proveedor</th>
+                <th>Precio</th>
+                <th>Lanzamiento</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for v in videojuegos %}
+            <tr>
+                <td>{{ v.id_videojuego }}</td>
+                <td><strong>{{ v.titulo }}</strong></td>
+                <td><span class="badge bg-secondary">{{ v.plataforma }}</span></td>
+                <td>{{ v.id_proveedor.nombre }}</td> <!-- Accedemos al nombre del FK -->
+                <td>${{ v.precio }}</td>
+                <td>{{ v.fecha_lanzamiento|date:"d/m/Y" }}</td>
+                <td>
+                    <a href="{% url 'actualizar_videojuego' v.id_videojuego %}" class="btn btn-outline-warning btn-sm"><i class="bi bi-pencil"></i></a>
+                    <a href="{% url 'borrar_videojuego' v.id_videojuego %}" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

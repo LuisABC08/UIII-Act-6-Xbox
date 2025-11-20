@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Control de Inventario</h2>
+<div class="table-responsive">
+    <table class="table table-hover table-bordered">
+        <thead class="table-success">
+            <tr>
+                <th>ID Inventario</th>
+                <th>Almacén</th>
+                <th>Videojuego</th>
+                <th>Stock</th>
+                <th>P. Compra</th>
+                <th>P. Venta</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in inventario %}
+            <tr>
+                <td><span class="badge bg-secondary">{{ item.id_inventario }}</span></td>
+                <td>{{ item.id_almacen.nombre }}</td>
+                <td>{{ item.id_videojuego.titulo }}</td>
+                
+                <!-- Resaltar si hay poco stock -->
+                <td>
+                    {% if item.cantidad_stock < 5 %}
+                        <span class="text-danger fw-bold">{{ item.cantidad_stock }} (Bajo)</span>
+                    {% else %}
+                        <span class="text-success">{{ item.cantidad_stock }}</span>
+                    {% endif %}
+                </td>
+                
+                <td>${{ item.precio_compra_unitario }}</td>
+                <td>${{ item.precio_venta_unitario }}</td>
+                <td>
+                    <a href="{% url 'actualizar_inventario' item.id_inventario %}" class="btn btn-warning btn-sm"><i class="bi bi-pencil"></i></a>
+                    <a href="{% url 'borrar_inventario' item.id_inventario %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

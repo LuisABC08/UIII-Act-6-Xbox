@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Base de Datos de Clientes</h2>
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-success">
+            <tr>
+                <th>ID Cliente</th>
+                <th>Nombre Completo</th>
+                <th>Email</th>
+                <th>Teléfono</th>
+                <th>Fecha Registro</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in clientes %}
+            <tr>
+                <td><span class="badge bg-primary">{{ c.id_cliente }}</span></td>
+                <td>{{ c.nombre }} {{ c.apellido }}</td>
+                <td>{{ c.email }}</td>
+                <td>{{ c.telefono }}</td>
+                <td>{{ c.fecha_registro|date:"d M Y" }}</td>
+                <td>
+                    <a href="{% url 'actualizar_cliente' c.id_cliente %}" class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-pencil-square"></i> Editar
+                    </a>
+                    <a href="{% url 'borrar_cliente' c.id_cliente %}" class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-trash"></i> Borrar
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

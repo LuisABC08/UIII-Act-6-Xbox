@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-secondary text-white">
+        <h3>Editar Almacén: {{ almacen.nombre }}</h3>
+    </div>
+    <div class="card-body">
+        <form action="{% url 'realizar_actualizacion_almacen' almacen.id_almacen %}" method="POST">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label>ID Almacén:</label>
+                <!-- Readonly: No se puede cambiar la llave primaria -->
+                <input type="text" value="{{ almacen.id_almacen }}" class="form-control" readonly>
+            </div>
+
+            <div class="mb-3">
+                <label>Nombre:</label>
+                <input type="text" name="nombre" value="{{ almacen.nombre }}" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label>Dirección:</label>
+                <input type="text" name="direccion" value="{{ almacen.direccion }}" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label>Teléfono:</label>
+                <input type="text" name="telefono" value="{{ almacen.telefono }}" class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Actualizar Datos</button>
+            <a href="{% url 'ver_almacenes' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

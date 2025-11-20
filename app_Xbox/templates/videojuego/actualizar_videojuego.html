@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-warning text-dark">
+        <h3>Actualizar Videojuego</h3>
+    </div>
+    <div class="card-body">
+        <form action="{% url 'realizar_actualizacion_videojuego' videojuego.id_videojuego %}" method="POST">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label>Título:</label>
+                <input type="text" name="titulo" value="{{ videojuego.titulo }}" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label>Proveedor:</label>
+                <select name="id_proveedor" class="form-select">
+                    {% for p in proveedores %}
+                        <option value="{{ p.id_proveedor }}" 
+                            {% if p.id_proveedor == videojuego.id_proveedor.id_proveedor %} selected {% endif %}>
+                            {{ p.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Género:</label>
+                    <input type="text" name="genero" value="{{ videojuego.genero }}" class="form-control">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Plataforma:</label>
+                    <input type="text" name="plataforma" value="{{ videojuego.plataforma }}" class="form-control">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label>Precio ($):</label>
+                    <!-- Convertimos decimal a string para input -->
+                    <input type="number" step="0.01" name="precio" value="{{ videojuego.precio|stringformat:'.2f' }}" class="form-control">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label>Fecha Lanzamiento:</label>
+                    <!-- Formato YYYY-MM-DD necesario para inputs tipo date -->
+                    <input type="date" name="fecha_lanzamiento" value="{{ videojuego.fecha_lanzamiento|date:'Y-m-d' }}" class="form-control">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label>Desarrollador:</label>
+                    <input type="text" name="desarrollador" value="{{ videojuego.desarrollador }}" class="form-control">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-3">Guardar Cambios</button>
+            <a href="{% url 'ver_videojuegos' %}" class="btn btn-secondary mt-3">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

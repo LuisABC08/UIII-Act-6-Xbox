@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-warning">
+        <h3>Actualizar Inventario: {{ item.id_inventario }}</h3>
+    </div>
+    <div class="card-body">
+        <form action="{% url 'realizar_actualizacion_inventario' item.id_inventario %}" method="POST">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label>ID Inventario:</label>
+                <input type="text" value="{{ item.id_inventario }}" class="form-control" readonly>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Almacén:</label>
+                    <select name="id_almacen" class="form-select">
+                        {% for a in almacenes %}
+                            <option value="{{ a.id_almacen }}" {% if a.id_almacen == item.id_almacen.id_almacen %} selected {% endif %}>
+                                {{ a.nombre }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Videojuego:</label>
+                    <select name="id_videojuego" class="form-select">
+                        {% for v in videojuegos %}
+                            <option value="{{ v.id_videojuego }}" {% if v.id_videojuego == item.id_videojuego.id_videojuego %} selected {% endif %}>
+                                {{ v.titulo }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label>Stock:</label>
+                    <input type="number" name="cantidad_stock" value="{{ item.cantidad_stock }}" class="form-control">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label>P. Compra:</label>
+                    <input type="number" name="precio_compra_unitario" value="{{ item.precio_compra_unitario }}" class="form-control">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label>P. Venta:</label>
+                    <input type="number" name="precio_venta_unitario" value="{{ item.precio_venta_unitario }}" class="form-control">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+            <a href="{% url 'ver_inventario' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
